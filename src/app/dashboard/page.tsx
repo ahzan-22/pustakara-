@@ -1,5 +1,6 @@
 import { Suspense } from "react"
 import Link from "next/link"
+import Image from "next/image"
 import { redirect } from "next/navigation"
 import { createClient } from "@/lib/supabase/server"
 import { connection } from "next/server"
@@ -420,12 +421,13 @@ async function DashboardContent() {
                       <TableRow key={loan.id}>
                         <TableCell className="py-3">
                           {loan.books?.cover_url ? (
-                            // eslint-disable-next-line @next/next/no-img-element
-                            <img
-                              src={loan.books.cover_url}
-                              alt={loan.books?.title || "Cover buku"}
-                              className="h-14 w-10 rounded-md object-cover ring-1 ring-border"
-                            />
+                          <Image
+                            src={loan.books.cover_url}
+                            alt={loan.books?.title || "Cover buku"}
+                            width={40}
+                            height={56}
+                            className="h-14 w-10 rounded-md object-cover ring-1 ring-border"
+                          />
                           ) : (
                             <div className="flex h-14 w-10 items-center justify-center rounded-md bg-muted ring-1 ring-border">
                               <BookOpen
@@ -495,10 +497,11 @@ async function DashboardContent() {
                   >
                     <div className="shrink-0">
                       {item.books?.cover_url ? (
-                        // eslint-disable-next-line @next/next/no-img-element
-                        <img
+                        <Image
                           src={item.books.cover_url}
                           alt={item.books?.title || "Cover buku"}
+                          width={40}
+                          height={56}
                           className="h-14 w-10 rounded-md object-cover ring-1 ring-border"
                         />
                       ) : (
@@ -531,7 +534,7 @@ async function DashboardContent() {
 
 export default function DashboardPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <nav className="container mx-auto max-w-6xl px-4 py-6 sm:px-6">
         <Link
           href="/"

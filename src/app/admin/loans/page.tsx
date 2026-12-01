@@ -3,7 +3,7 @@ import Link from "next/link"
 import { redirect } from "next/navigation"
 import { connection } from "next/server"
 import { createClient } from "@/lib/supabase/server"
-import { Inbox, ShieldCheck } from "lucide-react"
+import { BookOpen, Inbox, ShieldCheck } from "lucide-react"
 import { Badge } from "@/components/ui/badge"
 import { Card, CardContent } from "@/components/ui/card"
 import {
@@ -185,6 +185,16 @@ async function AdminLoansContent() {
         </p>
       </div>
 
+      <div className="mt-8 flex flex-wrap items-center justify-between gap-3">
+        <Link
+          href="/admin/books"
+          className="inline-flex items-center gap-2 rounded-lg border border-primary/30 bg-primary/10 px-3 py-1.5 text-sm font-medium text-primary transition-colors hover:bg-primary/15"
+        >
+          <BookOpen className="h-4 w-4" aria-hidden="true" />
+          Kelola Buku
+        </Link>
+      </div>
+
       <div className="mt-8">
         {!hasPending ? (
           <div className="flex flex-col items-center justify-center gap-3 rounded-xl border border-dashed px-6 py-16 text-center">
@@ -264,7 +274,7 @@ async function AdminLoansContent() {
 
 export default function AdminLoansPage() {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <nav className="container mx-auto max-w-5xl px-4 py-6 sm:px-6">
         <Link
           href="/"

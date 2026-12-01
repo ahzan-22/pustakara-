@@ -5,6 +5,7 @@ import { useRouter } from "next/navigation"
 import Link from "next/link"
 import { createClient } from "@/lib/supabase/client"
 import { Button } from "@/components/ui/button"
+import { toast } from "sonner"
 
 interface BorrowButtonProps {
   bookData: {
@@ -57,7 +58,7 @@ export function BorrowButton({ bookData }: BorrowButtonProps) {
       const data = await res.json()
 
       if (res.ok) {
-        alert("Buku berhasil diajukan untuk dipinjam!")
+        toast.success("Buku berhasil diajukan untuk dipinjam!")
         router.push("/")
       } else {
         setMessage({ text: data.error || "Gagal mengajukan pinjaman", type: "error" })

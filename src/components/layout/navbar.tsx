@@ -71,8 +71,8 @@ export default function Navbar() {
   return (
     <nav
       className={cn(
-        "sticky top-0 z-50 w-full border-b border-border",
-        "bg-background/80 backdrop-blur-md supports-[backdrop-filter]:bg-background/60",
+        "sticky top-0 z-50 w-full border-b border-white/10",
+        "bg-background/60 backdrop-blur-md supports-[backdrop-filter]:bg-background/60",
       )}
     >
       <div className="container mx-auto px-4 h-16 flex items-center justify-between">
@@ -160,7 +160,7 @@ export default function Navbar() {
 
       {/* Mobile menu panel */}
       {mobileMenuOpen && (
-        <div className="md:hidden border-t border-border bg-background backdrop-blur-md">
+        <div className="md:hidden border-t border-white/10 bg-background/60 backdrop-blur-md">
           <div className="container mx-auto px-4 py-4 space-y-3">
             <DropdownMenu>
               <DropdownMenuTrigger asChild>

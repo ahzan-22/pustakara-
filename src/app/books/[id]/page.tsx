@@ -1,7 +1,6 @@
 import { Suspense } from "react"
-import { notFound } from "next/navigation"
-import { connection } from "next/server"
 import Link from "next/link"
+import Image from "next/image"
 
 import { Card, CardContent, CardDescription, CardHeader, CardTitle } from "@/components/ui/card"
 import { Button } from "@/components/ui/button"
@@ -14,21 +13,34 @@ import {
 import { getBookById, type GoogleBook } from "@/lib/google-books"
 import { createClient } from "@/lib/supabase/server"
 
+// Opt-out instant navigation: route ini boleh memblokir saat navigate.
+export const instant = false
+
 async function BookDetailContent({
   params,
 }: {
   params: Promise<{ id: string }>
 }) {
-  // Query Supabase tidak boleh jalan saat prerender (bikin blocking route).
-  await connection()
-
   const { id } = await params
 
-  let book: GoogleBook
+  let book: GoogleBook | null = null
   try {
     book = await getBookById(id)
   } catch {
-    notFound()
+    book = null
+  }
+
+  // API gagal/404: pakai data dummy agar halaman tetap tampil
+  // dan tombol Pinjam tetap bisa digunakan.
+  if (!book || !book.title) {
+    book = {
+      id: id,
+      title: "Buku ID: " + id,
+      author: "Penulis tidak diketahui",
+      description:
+        "Sinopsis tidak tersedia karena API gagal memuat data. Namun Anda tetap bisa meminjam buku ini.",
+      thumbnail: undefined,
+    }
   }
 
   // Stok ada di DB kita, bukan di Google Books. Buku yang belum pernah
@@ -78,12 +90,13 @@ async function BookDetailContent({
         <div className="max-w-6xl mx-auto grid grid-cols-1 lg:grid-cols-2 gap-8">
           {/* Kolom kiri: Gambar cover */}
           <div className="flex flex-col items-center">
-            <Card className="w-full max-w-md aspect-[2/3] overflow-hidden">
-              <img
+            <Card className="relative w-full max-w-md aspect-[2/3] overflow-hidden">
+              <Image
                 src={coverUrl}
                 alt={`Cover buku ${book.title}`}
-                className="object-cover w-full h-full"
-                loading="lazy"
+                fill
+                sizes="(max-width: 1024px) 100vw, 448px"
+                className="object-cover"
               />
             </Card>
             <p className="mt-4 text-sm text-muted-foreground text-center">
@@ -97,10 +110,12 @@ async function BookDetailContent({
               <CardHeader className="flex flex-row items-start gap-3">
                 <div className="flex-shrink-0 aspect-[1/1] w-20 h-20 rounded-xl bg-muted overflow-hidden">
                   {book.thumbnail ? (
-                    <img
+                    <Image
                       src={book.thumbnail}
                       alt={`Cover ${book.title}`}
-                      className="object-cover w-full h-full"
+                      width={80}
+                      height={80}
+                      className="h-full w-full object-cover"
                     />
                   ) : (
                     <div className="w-full h-full flex items-center justify-center">
@@ -201,7 +216,7 @@ export default async function BookDetailPage({
   params: Promise<{ id: string }>
 }) {
   return (
-    <div className="min-h-screen bg-background text-foreground">
+    <div className="min-h-screen text-foreground">
       <Suspense fallback={<div className="container mx-auto px-4 py-12">Memuat detail buku...</div>}>
         <BookDetailContent params={params} />
       </Suspense>
